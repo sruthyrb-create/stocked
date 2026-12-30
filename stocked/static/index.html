@@ -118,7 +118,7 @@ function glyph(f){
   const pct = f.percent ?? 0, cls = f.stale ? 'unknown' : f.level;
   // fill shelves bottom-up so a "low" fridge shows food on the lower shelves
   const shelves = [3,2,1,0].map(i => Math.max(0, Math.min(100, (pct - i*25) * 4)));
-  return `<div class="fridge ${cls}" role="img" aria-label="${esc(LEVEL_TEXT[f.level])}">${shelves.reverse().map(w => `<div class="shelf"><i style="width:${f.stale ? 0 : w}%"></i></div>`).join('')}</div>`;
+  return `<div class="fridge ${cls}" role="img" aria-label="${esc(LEVEL_TEXT[cls])}">${shelves.reverse().map(w => `<div class="shelf"><i style="width:${f.stale ? 0 : w}%"></i></div>`).join('')}</div>`;
 }
 
 function card(f){
